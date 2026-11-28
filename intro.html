@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ライフ・ロジカ (LIFE LOGICA) 公式ポータル ｜ 日常の豆知識×生活の知恵ストックゲーム</title>
+<meta name="description" content="衣食住の裏ワザ・お金や契約の防衛術・防災＆救急・マナー・健康＆睡眠・雑学の全6ジャンル×18テーマ×450知恵を収録！完全オフラインで自分の「ライフ図鑑」を育てる生活教養ゲーム。完全無料・登録不要。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ライフ・ロジカ (LIFE LOGICA) 公式紹介サイト">
+<meta property="og:description" content="6大ジャンル×18テーマ×全450知恵！知っていると一生得する生活の知恵と豆知識をスキマ時間でストックしよう。">
+<meta name="theme-color" content="#061a14">
+<style>
+  :root {
+    --bg-dark: #061a14;
+    --bg-card: rgba(11, 38, 29, 0.86);
+    --border-color: rgba(16, 185, 129, 0.32);
+    --emerald: #10b981;
+    --mint: #34d399;
+    --amber: #f59e0b;
+    --gold: #fbbf24;
+    --text-primary: #f0fdf4;
+    --text-secondary: #a7f3d0;
+    --text-muted: #94a3b8;
+    --font-sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "BIZ UDPGothic", "Meiryo", system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    line-height: 1.65;
+    overflow-x: hidden;
+    position: relative;
+    background-image:
+      radial-gradient(circle at 18% 15%, rgba(16, 185, 129, 0.24) 0%, transparent 44%),
+      radial-gradient(circle at 84% 45%, rgba(245, 158, 11, 0.18) 0%, transparent 45%),
+      radial-gradient(circle at 45% 90%, rgba(6, 182, 212, 0.14) 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* 🌟 ナビバー */
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    background: rgba(6, 26, 20, 0.9);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    gap: 10px;
+  }
+
+  .nav-left { display: flex; align-items: center; gap: 10px; }
+
+  .btn-back-portal {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(52, 211, 153, 0.45);
+    color: #a7f3d0;
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .btn-back-portal:hover { background: rgba(16, 185, 129, 0.28); color: #fff; }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text-primary);
+    font-weight: 900;
+    font-size: 1.05rem;
+  }
+
+  .brand-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    box-shadow: 0 0 14px rgba(16, 185, 129, 0.45);
+    object-fit: cover;
+  }
+
+  .brand-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #ecfdf5 0%, #34d399 55%, #fbbf24 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .brand-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #059669, #d97706);
+    color: #fff;
+    -webkit-text-fill-color: #fff;
+    font-size: 0.68rem;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 700;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: #fff; }
+
+  .btn-nav-play {
+    background: linear-gradient(135deg, #10b981, #047857);
+    color: #fff !important;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-weight: 900 !important;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    text-decoration: none;
+  }
+
+  .mobile-quick-nav {
+    display: none;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 8px 20px 10px;
+    border-top: 1px solid rgba(52, 211, 153, 0.14);
+    scrollbar-width: none;
+  }
+  .mobile-quick-nav::-webkit-scrollbar { display: none; }
+  .mobile-quick-nav a {
+    flex-shrink: 0;
+    background: rgba(11, 38, 29, 0.85);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+
+  /* 🚀 ヒーロー */
+  .hero { padding: 56px 0 64px; }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: 44px;
+    align-items: center;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(52, 211, 153, 0.38);
+    color: #a7f3d0;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    margin-bottom: 18px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 4.4vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.18;
+    margin-bottom: 18px;
+  }
+
+  .hero h1 .hl {
+    background: linear-gradient(90deg, #6ee7b7, #10b981, #fbbf24);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-desc {
+    font-size: 1.02rem;
+    color: #cbd5e1;
+    margin-bottom: 26px;
+    max-width: 560px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #10b981, #047857);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 1rem;
+    padding: 14px 28px;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.38);
+    transition: transform 0.2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(11, 38, 29, 0.85);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.96rem;
+    padding: 14px 22px;
+    border-radius: 14px;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    background: rgba(11, 38, 29, 0.82);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 14px 16px;
+  }
+  .stat-item strong { display: block; font-size: 1.25rem; font-weight: 900; color: var(--gold); }
+  .stat-item span { font-size: 0.72rem; color: #cbd5e1; font-weight: 700; }
+
+  .hero-visual-card {
+    background: linear-gradient(145deg, rgba(11, 38, 29, 0.94), rgba(6, 26, 20, 0.96));
+    border: 1px solid rgba(52, 211, 153, 0.38);
+    border-radius: 26px;
+    padding: 28px;
+    text-align: center;
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.5);
+  }
+
+  .hero-icon-big {
+    width: 148px;
+    height: 148px;
+    border-radius: 34px;
+    box-shadow: 0 14px 36px rgba(16, 185, 129, 0.35);
+    margin: 0 auto 18px;
+    display: block;
+  }
+
+  .hero-mini-pills {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .mini-pill {
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    color: #a7f3d0;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 800;
+  }
+
+  /* 共通セクション */
+  .section-wrap { padding: 54px 0; }
+  .section-head { text-align: center; margin-bottom: 34px; }
+  .section-badge {
+    display: inline-block;
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(52, 211, 153, 0.38);
+    color: #6ee7b7;
+    font-size: 0.72rem;
+    font-weight: 900;
+    padding: 4px 12px;
+    border-radius: 999px;
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+  }
+  .section-title { font-size: clamp(1.5rem, 3.2vw, 2.2rem); font-weight: 900; margin-bottom: 10px; }
+  .section-desc { color: #cbd5e1; font-size: 0.94rem; max-width: 660px; margin: 0 auto; }
+
+  /* 📚 6大ジャンル */
+  .genres-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 18px;
+  }
+  .genre-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 22px;
+    padding: 22px;
+  }
+  .genre-card h3 {
+    font-size: 1.1rem;
+    font-weight: 900;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .q-pill {
+    font-size: 0.74rem;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(251, 191, 36, 0.16);
+    color: #fde68a;
+    border: 1px solid rgba(251, 191, 36, 0.32);
+  }
+  .genre-desc { font-size: 0.86rem; color: #cbd5e1; }
+
+  /* ⚙️ 機能カード */
+  .feat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .feat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 20px;
+  }
+  .feat-card h4 { font-size: 1.02rem; font-weight: 900; margin-bottom: 6px; color: #6ee7b7; }
+  .feat-card p { font-size: 0.85rem; color: #cbd5e1; }
+
+  /* ⚡ お試しクイズ */
+  .quiz-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+  }
+  .sample-question-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 22px;
+  }
+  .sample-q-badge {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 900;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+    color: #fff;
+  }
+  .sample-q-text { font-size: 0.96rem; font-weight: 800; margin-bottom: 14px; }
+  .sample-choices { display: flex; flex-direction: column; gap: 8px; }
+  .sample-choice-btn {
+    text-align: left;
+    background: rgba(15, 50, 38, 0.9);
+    border: 1px solid rgba(52, 211, 153, 0.28);
+    color: var(--text-primary);
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .sample-choice-btn:hover:not(:disabled) { border-color: var(--gold); background: rgba(16, 185, 129, 0.25); }
+  .sample-choice-btn.correct { border-color: #10b981; background: rgba(16, 185, 129, 0.25); }
+  .sample-choice-btn.wrong { border-color: #ef4444; background: rgba(239, 68, 68, 0.22); }
+  .sample-feedback {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    display: none;
+  }
+  .sample-feedback.show { display: block; }
+  .sample-feedback.ok { background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(16, 185, 129, 0.45); color: #6ee7b7; }
+  .sample-feedback.ng { background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5; }
+
+  /* ❓ FAQ */
+  .faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+  .faq-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .faq-q {
+    padding: 16px 20px;
+    font-weight: 800;
+    font-size: 0.96rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .faq-a {
+    display: none;
+    padding: 0 20px 16px;
+    font-size: 0.88rem;
+    color: #cbd5e1;
+  }
+  .faq-item.open .faq-a { display: block; }
+
+  /* 🏁 下部CTA */
+  .cta-box {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(245, 158, 11, 0.2));
+    border: 1px solid rgba(52, 211, 153, 0.42);
+    border-radius: 26px;
+    padding: 40px 24px;
+    text-align: center;
+  }
+  .cta-box h2 { font-size: 1.7rem; font-weight: 900; margin-bottom: 10px; }
+  .cta-box p { color: var(--text-secondary); font-size: 0.94rem; margin-bottom: 22px; }
+
+  .footer {
+    border-top: 1px solid var(--border-color);
+    padding: 28px 0 40px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+  }
+  .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; margin: 10px 0; }
+  .footer-links a { color: var(--text-secondary); text-decoration: none; font-weight: 700; }
+
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    .nav-links { display: none; }
+    .mobile-quick-nav { display: flex; }
+  }
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container nav-inner">
+    <div class="nav-left">
+      <a href="#" onclick="openLogicaPortal(); return false;" class="btn-back-portal">🏠 ポータルへ</a>
+      <a href="#" class="brand">
+        <img id="navLifeIcon" class="brand-icon" alt="ライフ・ロジカ">
+        <span class="brand-text">LIFE LOGICA <span class="brand-badge">Ver 1.0</span></span>
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#genres">6大ジャンル</a></li>
+      <li><a href="#features">2ステップ学習</a></li>
+      <li><a href="#quiz">お試し知恵クイズ</a></li>
+      <li><a href="#faq">よくある質問</a></li>
+      <li><a href="index.html" class="btn-nav-play">💡 今すぐプレイ</a></li>
+    </ul>
+  </div>
+  <nav class="mobile-quick-nav" aria-label="クイックナビ">
+    <a href="#genres">📚 6大ジャンル</a>
+    <a href="#features">📖 ライフ図鑑</a>
+    <a href="#quiz">⚡ お試しクイズ</a>
+    <a href="#faq">❓ FAQ</a>
+    <a href="index.html">💡 プレイする</a>
+  </nav>
+</header>
+
+<main>
+  <!-- 🚀 ヒーロー -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-eyebrow">💡 6大ジャンル × 18テーマ × 全450知恵</div>
+        <h1>毎日の「へぇ〜！」が、<br><span class="hl">一生モノの生活の知恵に。</span></h1>
+        <p class="hero-desc">
+          衣食住の裏ワザ・お金や契約の防衛術・防災＆救急・マナー・睡眠＆健康・雑学まで<strong>全450知恵</strong>を収録！
+          完全オフライン＆単一ファイル完結で、スキマ時間に楽しく自分の<strong>「ライフ図鑑」</strong>を育てよう。
+        </p>
+        <div class="hero-actions">
+          <a href="index.html" class="btn-primary">💡 ライフ・ロジカを起動する ➔</a>
+          <a href="#genres" class="btn-secondary">📚 6大ジャンルを見る</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item"><strong>450知恵</strong><span>18テーマ×各25問</span></div>
+          <div class="stat-item"><strong>6ジャンル</strong><span>生活・お金・防災他</span></div>
+          <div class="stat-item"><strong>2モード</strong><span>知恵袋＋実力テスト</span></div>
+          <div class="stat-item"><strong>100%</strong><span>完全オフライン動作</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual-card">
+        <img id="heroLifeIcon" class="hero-icon-big" alt="ライフ・ロジカ アイコン">
+        <h2 style="font-size:1.3rem; font-weight:900; color:#a7f3d0;">LIFE LOGICA</h2>
+        <p style="font-size:0.86rem; color:#cbd5e1; margin-top:6px;">
+          知っていると得をする・身を守れる生活教養を、<br>毎日コツコツ図鑑にストック！
+        </p>
+        <div class="hero-mini-pills">
+          <span class="mini-pill">🆓 完全無料</span>
+          <span class="mini-pill">⚡ 登録不要</span>
+          <span class="mini-pill">☀️ 今日の1知恵</span>
+          <span class="mini-pill">📖 ライフ図鑑450</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 📚 6大ジャンル -->
+  <section id="genres" class="container section-wrap">
+    <div class="section-head">
+      <span class="section-badge">6 GENRES &amp; 18 THEMES</span>
+      <h2 class="section-title">暮らしを守る＆豊かにする 6大ジャンル</h2>
+      <p class="section-desc">各ジャンル3テーマ × 25問ずつ、計450のすぐ使える豆知識・ライフハックを収録！</p>
+    </div>
+
+    <div class="genres-grid">
+      <div class="genre-card">
+        <h3><span>🏠 ① 生活・家事の裏ワザ</span><span class="q-pill">75知恵</span></h3>
+        <p class="genre-desc">掃除・洗濯・料理・食品保存など、毎日の家事がグッと楽になる科学的ライフハックを習得。</p>
+      </div>
+      <div class="genre-card">
+        <h3><span>💰 ② お金・契約の防衛術</span><span class="q-pill">75知恵</span></h3>
+        <p class="genre-desc">クーリングオフ・固定費・キャッシュレス・怪しい勧誘の見抜き方など、自分のお金を守る知識。</p>
+      </div>
+      <div class="genre-card">
+        <h3><span>🚨 ③ 防災・救急・安全</span><span class="q-pill">75知恵</span></h3>
+        <p class="genre-desc">地震・停電時の備え、やけど・熱中症の応急処置、防犯対策など「いざ」という時に役立つ知恵。</p>
+      </div>
+      <div class="genre-card">
+        <h3><span>🤝 ④ マナー・社会常識</span><span class="q-pill">75知恵</span></h3>
+        <p class="genre-desc">冠婚葬祭・敬語・メールやSNSのマナー・法律のキホンなど、大人になっても困らない常識をカバー。</p>
+      </div>
+      <div class="genre-card">
+        <h3><span>🌙 ⑤ 健康・睡眠・メンタル</span><span class="q-pill">75知恵</span></h3>
+        <p class="genre-desc">質の良い睡眠リズム、目の疲れケア、ストレス対処法など、心と体を整えるコンディショニング術。</p>
+      </div>
+      <div class="genre-card">
+        <h3><span>✨ ⑥ なるほど雑学・教養</span><span class="q-pill">75知恵</span></h3>
+        <p class="genre-desc">身の回りの「なんでそうなるの？」や、誰かに話したくなる雑学・豆知識を楽しくストック！</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⚙️ 機能紹介 -->
+  <section id="features" class="container section-wrap">
+    <div class="section-head">
+      <span class="section-badge">FEATURES</span>
+      <h2 class="section-title">毎日開きたくなるシンプル＆充実設計</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card"><h4>📖 知恵袋＋クイズで学ぶ</h4><p>未習得を優先して6問ずつ学習！まずは知恵を読んでからクイズで確認できるから定着しやすい。</p></div>
+      <div class="feat-card"><h4>🔥 全25問 実力テスト</h4><p>テーマごとの全25問にまとめて挑戦！習得進捗に応じて「生活ビギナー」からランクアップ！</p></div>
+      <div class="feat-card"><h4>☀️ 今日の1知恵＆図鑑450</h4><p>タイトル画面で毎日おすすめ知恵を表示。集めた知識はライフ図鑑でいつでも見返せます。</p></div>
+      <div class="feat-card"><h4>🌓 ライト/ダーク＆文字拡大</h4><p>目に優しいダークテーマ切替や大きめ文字サイズ、効果音ON/OFFにも対応しています。</p></div>
+    </div>
+  </section>
+
+  <!-- ⚡ お試しクイズ -->
+  <section id="quiz" class="container section-wrap">
+    <div class="section-head">
+      <span class="section-badge">TRY SAMPLE QUIZ</span>
+      <h2 class="section-title">生活の知恵クイズに挑戦！</h2>
+    </div>
+    <div class="quiz-grid">
+      <div class="sample-question-box">
+        <span class="sample-q-badge" style="background:#059669;">生活・家事</span>
+        <div class="sample-q-text">シャツに付いた「ボールペンのインク」を自宅で落としやすい、身近な応急アイテムはどれ？</div>
+        <div class="sample-choices">
+          <button type="button" class="sample-choice-btn" onclick="answerSampleQuiz(this, true, '正解！消毒用エタノールなどのアルコールが油性インクを溶かして浮かせてくれます。')">消毒用エタノール（アルコール）</button>
+          <button type="button" class="sample-choice-btn" onclick="answerSampleQuiz(this, false, '熱いお湯は汚れやインクが繊維に定着しやすくなる場合があるので注意！正解はアルコールです。')">熱めのお湯だけ</button>
+          <button type="button" class="sample-choice-btn" onclick="answerSampleQuiz(this, false, '食塩は血液や一部のシミには有効ですが、油性インクにはエタノールが効果的です！')">食塩</button>
+        </div>
+        <div class="sample-feedback"></div>
+      </div>
+
+      <div class="sample-question-box">
+        <span class="sample-q-badge" style="background:#d97706;">防災・安全</span>
+        <div class="sample-q-text">災害時に乾電池が「単3」しかなく、「単1」サイズの懐中電灯を使いたいときの応急テクニックは？</div>
+        <div class="sample-choices">
+          <button type="button" class="sample-choice-btn" onclick="answerSampleQuiz(this, true, '正解！マイナス極側にアルミホイルを丸めて詰めて通電させ、周囲を紙で巻いて固定できます。')">丸めたアルミホイルで隙間を埋める</button>
+          <button type="button" class="sample-choice-btn" onclick="answerSampleQuiz(this, false, 'プラスチックは電気を通さないため、そのままでは通電しません。正解はアルミホイルです！')">プラスチック片を挟む</button>
+          <button type="button" class="sample-choice-btn" onclick="answerSampleQuiz(this, false, 'ティッシュだけでは電気を通さず、発火や接触不良の原因にもなります。')">ティッシュだけを詰める</button>
+        </div>
+        <div class="sample-feedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ❓ FAQ -->
+  <section id="faq" class="container section-wrap">
+    <div class="section-head">
+      <span class="section-badge">FAQ</span>
+      <h2 class="section-title">よくある質問</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>Q. ネット接続やアカウント登録は必要ですか？</span><span>＋</span></div>
+        <div class="faq-a">A. いいえ、不要です！完全オフライン・単一HTML完結で動作し、進捗もブラウザ内に自動保存されます。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>Q. どんな人におすすめですか？</span><span>＋</span></div>
+        <div class="faq-a">A. 一人暮らしを始める方、日常のちょっとした困りごとを減らしたい方、スキマ時間で役立つ豆知識を増やしたい中高生〜大人まで幅広くおすすめです。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🏁 CTA -->
+  <section class="container section-wrap">
+    <div class="cta-box">
+      <h2>今日から「ライフ図鑑」450知恵を集めよう！</h2>
+      <p>完全無料・登録不要・オフラインOK。ブラウザから今すぐ『ライフ・ロジカ』を始められます。</p>
+      <a href="index.html" class="btn-primary">💡 ライフ・ロジカをプレイする ➔</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div style="font-weight:900; color:#f0fdf4;">LIFE LOGICA ｜ ライフ・ロジカ</div>
+    <div class="footer-links">
+      <a href="#" onclick="openLogicaPortal(); return false;">🏠 ロジカ・ポータルへ戻る</a>
+      <a href="#genres">6大ジャンル</a>
+      <a href="#features">機能紹介</a>
+      <a href="index.html">ゲームを起動</a>
+    </div>
+    <div>&copy; 2026 LOGICA Project. All Rights Reserved.</div>
+  </div>
+</footer>
+
+<script>
+/* 💡 ライフ・ロジカ 公式アイコン生成（icon.html準拠） */
+function createLifeIconDataUrl() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext('2d');
+  ctx.scale(0.5, 0.5);
+  const W = 1024, H = 1024, R = 224;
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(R, 0); ctx.lineTo(W - R, 0); ctx.quadraticCurveTo(W, 0, W, R);
+  ctx.lineTo(W, H - R); ctx.quadraticCurveTo(W, H, W - R, H);
+  ctx.lineTo(R, H); ctx.quadraticCurveTo(0, H, 0, H - R);
+  ctx.lineTo(0, R); ctx.quadraticCurveTo(0, 0, R, 0);
+  ctx.closePath(); ctx.clip();
+
+  const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+  bgGrad.addColorStop(0.0, '#047857'); bgGrad.addColorStop(0.55, '#10b981'); bgGrad.addColorStop(1.0, '#f59e0b');
+  ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, W, H);
+
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.14)'; ctx.fillRect(0, 0, W, H * 0.45);
+
+  // 知恵ノート
+  ctx.save();
+  ctx.translate(458, 578); ctx.rotate(-7 * Math.PI / 180);
+  const nbX = -215, nbY = -230, nbW = 430, nbH = 490;
+  ['#10b981', '#f59e0b', '#ef4444', '#3b82f6', '#8b5cf6', '#06b6d4'].forEach((col, i) => {
+    ctx.beginPath(); ctx.roundRect(nbX + nbW - 18, nbY + 48 + i * 66, 52, 46, 12);
+    ctx.fillStyle = col; ctx.fill();
+  });
+  ctx.beginPath(); ctx.roundRect(nbX, nbY, nbW, nbH, 40);
+  ctx.fillStyle = '#fffbeb'; ctx.fill();
+  ctx.fillStyle = '#065f46'; ctx.fillRect(nbX, nbY, 96, nbH);
+  ctx.fillStyle = '#fbbf24'; ctx.fillRect(nbX + 86, nbY, 8, nbH);
+  ctx.beginPath();
+  ctx.moveTo(nbX + 94, nbY + 295); ctx.quadraticCurveTo(nbX + 260, nbY + 335, nbX + nbW, nbY + 295);
+  ctx.lineTo(nbX + nbW, nbY + nbH); ctx.lineTo(nbX + 94, nbY + nbH); ctx.closePath();
+  ctx.fillStyle = '#6ee7b7'; ctx.fill();
+  ctx.restore();
+
+  // ひらめき電球
+  ctx.save();
+  ctx.translate(650, 345); ctx.rotate(12 * Math.PI / 180);
+  ctx.beginPath();
+  ctx.arc(0, -24, 132, Math.PI * 0.78, Math.PI * 0.22, false);
+  ctx.quadraticCurveTo(96, 86, 62, 134); ctx.lineTo(-62, 134);
+  ctx.quadraticCurveTo(-96, 86, Math.cos(Math.PI * 0.78) * 132, -24 + Math.sin(Math.PI * 0.78) * 132);
+  ctx.closePath();
+  ctx.fillStyle = '#fef9c3'; ctx.fill();
+  // 星
+  let rot = Math.PI / 2 * 3, step = Math.PI / 5;
+  ctx.beginPath(); ctx.moveTo(0, -82);
+  for (let i = 0; i < 5; i++) {
+    ctx.lineTo(Math.cos(rot) * 58, -24 + Math.sin(rot) * 58); rot += step;
+    ctx.lineTo(Math.cos(rot) * 26, -24 + Math.sin(rot) * 26); rot += step;
+  }
+  ctx.closePath(); ctx.fillStyle = '#f59e0b'; ctx.fill();
+  ctx.beginPath(); ctx.roundRect(-56, 132, 112, 32, 14); ctx.fillStyle = '#d97706'; ctx.fill();
+  ctx.beginPath(); ctx.roundRect(-44, 170, 88, 28, 14); ctx.fillStyle = '#92400e'; ctx.fill();
+  ctx.restore();
+
+  ctx.restore();
+  return c.toDataURL('image/png');
+}
+
+function answerSampleQuiz(btn, isCorrect, explanation) {
+  const box = btn.closest('.sample-question-box');
+  if (!box) return;
+  box.querySelectorAll('.sample-choice-btn').forEach(b => { b.disabled = true; });
+  btn.classList.add(isCorrect ? 'correct' : 'wrong');
+  const fb = box.querySelector('.sample-feedback');
+  if (fb) {
+    fb.className = 'sample-feedback show ' + (isCorrect ? 'ok' : 'ng');
+    fb.textContent = `${isCorrect ? '⭕ ' : '❌ '}${explanation}`;
+  }
+}
+
+function toggleFaq(el) { el.parentElement.classList.toggle('open'); }
+
+function openLogicaPortal() {
+  const isLocal = window.location.protocol === 'file:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+  window.location.href = isLocal ? '../ロジカ・ポータル/index.html' : 'https://bio-labo.github.io/';
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  const iconUrl = createLifeIconDataUrl();
+  document.getElementById('navLifeIcon').src = iconUrl;
+  document.getElementById('heroLifeIcon').src = iconUrl;
+});
+</script>
+</body>
+</html>
